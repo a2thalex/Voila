@@ -1,0 +1,37 @@
+#pragma once
+
+#include <JuceHeader.h>
+#include "SourceInternalContainer.h"
+
+class SourceInternalPool final
+	: private juce::DeletedAtShutdown {
+public:
+	SourceInternalPool() = default;
+
+	std::shared_ptr<SourceInternalContainer> add(
+		const juce::String& path,
+		SourceInternalContainer::SourceType type);
+	std::shared_ptr<SourceInternalContainer> create(
+		const juce::String& path,
+		SourceInternalContainer::SourceType type);
+	std::shared_ptr<SourceInternalContainer> find(const juce::String& path) const;
+	std::shared_ptr<SourceInternalContainer> fork(const juce::String& path);
+	void checkSourceReleased(const juce::String& path);
+
+private:
+	std::unordered_map<juce::String, std::shared_ptr<SourceInternalContainer>> list;
+	juce::ReadWriteLock sourceLock;
+	uint64_t newSourceCount = 0;
+
+	uint64_t getNewSourceId();
+	const juce::String getNewSourceName();
+
+public:
+	static SourceInternalPool* getInstance();
+	static void releaseInstance();
+
+private:
+	static SourceInternalPool* instance;
+
+	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SourceInternalPool)
+};

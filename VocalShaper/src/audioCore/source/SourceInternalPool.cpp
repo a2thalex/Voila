@@ -1,0 +1,102 @@
+#include "SourceInternalPool.h"
+
+std::shared_ptr<SourceInternalContainer>
+SourceInternalPool::add(const juce::String& path,
+	SourceInternalContainer::SourceType type) {
+	juce::ScopedWriteLock locker(this->sourceLock);
+
+	auto it = this->list.find(path);
+	if (it == this->list.end()) {
+		auto item = std::make_shared<SourceInternalContainer>(type, path);
+		this->list.insert({ path, item });
+		return item;
+	}
+
+	if (it->second->getType() == type) {
+		return it->second;
+	}
+	
+	return nullptr;
+}
+
+std::shared_ptr<SourceInternalContainer>
+SourceInternalPool::create(
+	const juce::String& path,
+	SourceInternalContainer::SourceType type) {
+	juce::ScopedWriteLock locker(this->sourceLock);
+
+	juce::String pathTemp = path;
+	if (pathTemp.isEmpty()) {
+		pathTemp = this->getNewSourceName();
+	}
+
+	if (auto ptr = this->fork(pathTemp)) {
+		if (ptr->getType() != type) {
+			return nullptr;
+		}
+
+		this->list.insert({ pathTemp, ptr });
+		return ptr;
+	}
+
+	auto item = std::make_shared<SourceInternalContainer>(type, pathTemp);
+	this->list.insert({ pathTemp, item });
+	return item;
+}
+
+std::shared_ptr<SourceInternalContainer>
+SourceInternalPool::find(const juce::String& path) const {
+	juce::ScopedReadLock locker(this->sourceLock);
+
+	auto it = this->list.find(path);
+	if (it != this->list.end()) {
+		return it->second;
+	}
+	return nullptr;
+}
+
+std::shared_ptr<SourceInternalContainer>
+SourceInternalPool::fork(const juce::String& path) {
+	juce::ScopedWriteLock locker(this->sourceLock);
+
+	auto it = this->list.find(path);
+	if (it != this->list.end()) {
+		auto item = std::make_shared<SourceInternalContainer>(*(it->second));
+		this->list.insert({ item->getPath(), item });
+		return item;
+	}
+	return nullptr;
+}
+
+void SourceInternalPool::checkSourceReleased(const juce::String& path) {
+	juce::ScopedWriteLock locker(this->sourceLock);
+
+	auto it = this->list.find(path);
+	if (it != this->list.end()) {
+		if (it->second.use_count() == 1) {
+			this->list.erase(it);
+		}
+	}
+}
+
+uint64_t SourceInternalPool::getNewSourceId() {
+	return this->newSourceCount++;
+}
+
+const juce::String SourceInternalPool::getNewSourceName() {
+	return "New Source #" + juce::String{ this->getNewSourceId() };
+}
+
+SourceInternalPool* SourceInternalPool::getInstance() {
+	return SourceInternalPool::instance ? SourceInternalPool::instance
+		: (SourceInternalPool::instance = new SourceInternalPool{});
+}
+
+void SourceInternalPool::releaseInstance() {
+	if (SourceInternalPool::instance) {
+		delete SourceInternalPool::instance;
+		SourceInternalPool::instance = nullptr;
+	}
+}
+
+SourceInternalPool* SourceInternalPool::instance = nullptr;

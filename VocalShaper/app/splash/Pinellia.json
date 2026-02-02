@@ -1,0 +1,9 @@
+﻿{
+  "picture": "./rc/Pinellia.png",
+  "background": "#fcf0dc",
+  "illustrator": "BYZeta",
+  "cut": [ 0, 0, 1, 1 ],
+  "centrePos": [ 0.71, 0.52 ],
+  "scale": 1,
+  "scaleAbout": 0.9
+}

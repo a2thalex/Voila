@@ -1,0 +1,60 @@
+﻿{
+	"toolBar": {
+		"id": 0,
+		"size": 0.09
+	},
+	"window": [
+		{
+			"grid": {
+				"vertical": false,
+				"size": [ 0.15, 0.85 ],
+				"unit": [
+					{
+						"vertical": false,
+						"id": [ 1 ]
+					},
+					{
+						"vertical": true,
+						"size": [ 0.5, 0.5 ],
+						"unit": [
+							{
+								"vertical": false,
+								"size": [ 0.5, 0.5 ],
+								"unit": [
+									{
+										"vertical": true,
+										"id": [ 2 ]
+									},
+									{
+										"vertical": true,
+										"id": [ 3 ]
+									}
+								]
+							},
+							{
+								"vertical": true,
+								"id": [ 4 ]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"grid": {
+				"vertical": true,
+				"size": [ 0.7, 0.3 ],
+				"unit": [
+					{
+						"vertical": false,
+						"id": [ 5 ]
+					},
+					{
+						"vertical": false,
+						"id": [ 6 ]
+					}
+				]
+			}
+		}
+	]
+}

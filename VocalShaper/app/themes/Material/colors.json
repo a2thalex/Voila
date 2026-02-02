@@ -1,0 +1,35 @@
+{
+	"ThemeColorA1": "#1E88E5",
+	"ThemeColorA2": "#42A5F5",
+
+	"ThemeColorB0": "#000000",
+	"ThemeColorB1": "#121212",
+	"ThemeColorB2": "#1E1E1E",
+	"ThemeColorB3": "#252525",
+	"ThemeColorB4": "#303030",
+	"ThemeColorB5": "#424242",
+	"ThemeColorB6": "#616161",
+	"ThemeColorB7": "#9E9E9E",
+	"ThemeColorB8": "#BDBDBD",
+	"ThemeColorB9": "#E0E0E0",
+	"ThemeColorB10": "#FFFFFF",
+
+	"ThemeColorC1": "#4CAF50",
+	"ThemeColorC2": "#00BCD4",
+	"ThemeColorC3": "#2196F3",
+	"ThemeColorC4": "#3F51B5",
+	"ThemeColorC5": "#9C27B0",
+	"ThemeColorC6": "#E91E63",
+
+	"CodeColorError": "#CF6679",
+	"CodeColorComment": "#6A9955",
+	"CodeColorKeyword": "#569CD6",
+	"CodeColorOperator": "#D4D4D4",
+	"CodeColorIdentifier": "#9CDCFE",
+	"CodeColorInteger": "#B5CEA8",
+	"CodeColorFloat": "#B5CEA8",
+	"CodeColorString": "#CE9178",
+	"CodeColorBracket": "#D4D4D4",
+	"CodeColorPunctuation": "#D4D4D4",
+	"CodeColorPreprocessorText": "#C586C0"
+}

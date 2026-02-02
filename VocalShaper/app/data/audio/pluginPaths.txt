@@ -1,0 +1,2 @@
+C:\Program Files\Common Files\VST3
+C:\Program Files (x86)\Common Files\VST3

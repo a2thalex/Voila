@@ -1,0 +1,116 @@
+﻿language: Chinese
+countries: cn
+
+"File" = "文件"
+"Edit" = "编辑"
+"View" = "视图"
+"Project" = "项目"
+"Control" = "控制"
+"Config" = "配置"
+"Misc" = "其它"
+
+"New Project" = "新建项目"
+"Open Project" = "打开项目"
+"Save Project" = "保存项目"
+"Render" = "渲染"
+
+"Undo" = "撤销"
+"Redo" = "重做"
+
+"Play" = "播放"
+"Stop" = "停止"
+"Record" = "录制"
+"Rewind" = "倒回"
+
+"Create an empty project." = "建立一个空项目。"
+"Open a project from disk." = "从本地磁盘打开项目。"
+"Save current project to disk." = "保存当前项目到本地磁盘。"
+"Render the tracks in current project to audio files on disk." = "渲染当前项目的轨道为本地磁盘上的音频文件。"
+
+"Undo the last action." = "撤销最后一个操作。"
+"Redo the last undo action." = "重做最后一个撤销的操作。"
+
+"Play or pause." = "播放或暂停。"
+"Stop playing." = "停止播放。"
+"Record the source." = "录制源。"
+"Back to start position." = "回到开始位置。"
+
+
+
+"Close Editor" = "关闭编辑器"
+
+"Copy" = "复制"
+"Cut" = "剪切"
+"Paste" = "粘贴"
+"Clipboard" = "剪贴板"
+"Select All" = "全选"
+"Delete" = "删除"
+
+"Load Layout" = "加载布局"
+"Save Layout" = "保存布局"
+
+"Follow" = "跟随"
+
+"Arrow" = "箭头"
+"Pencil" = "铅笔"
+
+"Startup Config" = "启动配置"
+"Function Config" = "功能配置"
+"Audio Config" = "音频配置"
+"Output Config" = "输出配置"
+"Plugin Config" = "插件配置"
+"Key Mapping Config" = "按键映射配置"
+
+"Help" = "帮助"
+"Update" = "更新"
+"Links" = "链接"
+"Bilibili" = "Bilibili"
+"Github" = "Github"
+"Website" = "网站"
+"Developer Tool" = "开发者工具"
+"Register Project File" = "注册项目文件"
+"Unregister Project File" = "注销项目文件"
+"Make Crash" = "制造崩溃"
+"License" = "许可证"
+"About" = "关于"
+
+"Close and exit VocalShaper." = "关闭并退出VocalShaper。"
+
+"Copy selected items in the actived editor to clipboard." = "复制活动编辑器中所选内容到剪贴板。"
+"Cut selected items in the actived editor to clipboard." = "剪切活动编辑器中所选内容到剪贴板。"
+"Paste items to actived editor from clipboard." = "粘贴剪贴板中内容到活动编辑器。"
+"Show items in clipboard." = "显示剪贴板内容。"
+"Select all items in the actived editor." = "选择活动编辑器中所有内容。"
+"Delete selected item in the activer editor." = "删除活动编辑器中所选内容。"
+
+"Load a workspace layout file." = "加载一个工作区布局文件。"
+"Save workspace to layout file." = "保存工作区到布局文件。"
+"Show plugin view component." = "显示插件视图组件。"
+"Show track view component." = "显示轨道视图组件。"
+"Show mixer view component." = "显示混音器视图组件。"
+"Show resource editor component." = "显示资源编辑器组件。"
+"Show audio debugger component." = "显示音频调试器组件。"
+"Show MIDI debugger component." = "显示MIDI调试器组件。"
+
+"Follow playing position in editor." = "在编辑器中跟随播放位置。"
+
+"Arrow tool." = "箭头工具。"
+"Pencil tool." = "铅笔工具。"
+
+"Open startup config page." = "打开启动配置页面。"
+"Open the function config page." = "打开功能配置页面。"
+"Open the audio config page." = "打开音频配置界面。"
+"Open the output config page." = "打开输出配置页面。"
+"Open the plugin config page." = "打开插件配置页面。"
+"Open the key mapping config page." = "打开按键映射配置页面。"
+
+"Go to our help page." = "前往我们的帮助页面。"
+"Check for update." = "检查更新。"
+"Go to our bilibili space." = "前往我们的B站空间。"
+"Go to our Github repository." = "前往我们的Github仓库。"
+"Go to our official website." = "前往我们的官方网站。"
+"Register project file in system." = "注册项目文件到系统。"
+"Unregister project file from system." = "从系统注销项目文件。"
+"Let the application crash." = "使应用崩溃。"
+"Read open source licenses." = "阅读开源许可证。"
+"About VocalShaper." = "关于VocalShaper。"

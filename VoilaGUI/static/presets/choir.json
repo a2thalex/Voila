@@ -1,0 +1,35 @@
+{
+  "name": "Choir",
+  "effects": [
+    {
+      "name": "Pitch Shift",
+      "type": "PitchShift",
+      "enabled": true,
+      "params": {
+        "semitones": 0,
+        "fine": 0
+      }
+    },
+    {
+      "name": "Harmonizer",
+      "type": "Harmonizer",
+      "enabled": true,
+      "params": {
+        "voices": 2,
+        "intervals": [7, 12],
+        "mix": 0.6
+      }
+    },
+    {
+      "name": "Chorus",
+      "type": "Chorus",
+      "enabled": true,
+      "params": {
+        "rate": 1.5,
+        "depth": 0.3,
+        "voices": 4,
+        "mix": 0.4
+      }
+    }
+  ]
+}

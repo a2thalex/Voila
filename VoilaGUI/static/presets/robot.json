@@ -1,0 +1,14 @@
+{
+  "name": "Robot Voice",
+  "effects": [
+    {
+      "name": "Robot Voice",
+      "type": "RobotVoice",
+      "enabled": true,
+      "params": {
+        "frequency": 150,
+        "mix": 0.8
+      }
+    }
+  ]
+}

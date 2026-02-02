@@ -1,0 +1,7 @@
+PyQt6>=6.4
+numpy>=1.21
+scipy>=1.7
+sounddevice>=0.4
+soundfile>=0.12
+pydub>=0.25
+pyinstaller>=5.0

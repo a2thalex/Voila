@@ -1,0 +1,22 @@
+#pragma once
+
+#include <JuceHeader.h>
+
+class MIDISendListModel final : public juce::ListBoxModel {
+public:
+	MIDISendListModel() = default;
+
+	int getNumRows() override;
+	void paintListBoxItem(int rowNumber, juce::Graphics& g,
+		int width, int height, bool rowIsSelected) override;
+	juce::Component* refreshComponentForRow(int rowNumber, bool isRowSelected,
+		juce::Component* existingComponentToUpdate) override;
+	juce::String getNameForRow(int rowNumber) override;
+
+	void updateIndex(int type, int index);
+
+private:
+	int type = -1, index = -1;
+
+	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MIDISendListModel)
+};

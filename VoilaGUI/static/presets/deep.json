@@ -1,0 +1,24 @@
+{
+  "name": "Deep Voice",
+  "effects": [
+    {
+      "name": "Pitch Shift",
+      "type": "PitchShift",
+      "enabled": true,
+      "params": {
+        "semitones": -5,
+        "fine": 0
+      }
+    },
+    {
+      "name": "Echo",
+      "type": "Echo",
+      "enabled": true,
+      "params": {
+        "delay": 100,
+        "feedback": 0.2,
+        "mix": 0.2
+      }
+    }
+  ]
+}

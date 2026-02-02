@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOILA - Vocal Processing Suite</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>VOILA</h1>
+            <span class="subtitle">Vocal Processing Suite</span>
+            <div class="status" id="status">
+                <span class="status-dot"></span>
+                <span class="status-text">Ready</span>
+            </div>
+        </header>
+
+        <!-- Mode Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-mode="realtime">Real-time Mode</button>
+            <button class="tab" data-mode="batch">Batch Mode</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Left Panel - I/O and Presets -->
+            <aside class="sidebar">
+                <!-- Real-time I/O Panel -->
+                <section class="panel io-panel" id="io-panel">
+                    <h2>Audio I/O</h2>
+
+                    <div class="device-select">
+                        <label>Input Device</label>
+                        <select id="input-device"></select>
+                        <div class="level-meter">
+                            <div class="level-bar" id="input-level"></div>
+                        </div>
+                    </div>
+
+                    <div class="device-select">
+                        <label>Output Device</label>
+                        <select id="output-device"></select>
+                        <div class="level-meter">
+                            <div class="level-bar" id="output-level"></div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-primary" id="start-btn">Start</button>
+                        <button class="btn btn-danger" id="stop-btn" disabled>Stop</button>
+                    </div>
+                </section>
+
+                <!-- Batch Upload Panel (hidden by default) -->
+                <section class="panel batch-panel hidden" id="batch-panel">
+                    <h2>File Processing</h2>
+
+                    <div class="upload-area" id="upload-area">
+                        <input type="file" id="file-input" accept="audio/*" hidden>
+                        <div class="upload-icon">📁</div>
+                        <p>Drop audio file here or click to upload</p>
+                        <span class="file-name" id="file-name"></span>
+                    </div>
+
+                    <div class="progress-container hidden" id="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span class="progress-text" id="progress-text">Processing...</span>
+                    </div>
+
+                    <div class="batch-controls">
+                        <button class="btn btn-primary" id="process-btn" disabled>Process</button>
+                        <button class="btn btn-success hidden" id="download-btn">Download</button>
+                    </div>
+                </section>
+
+                <!-- Presets Panel -->
+                <section class="panel presets-panel">
+                    <h2>Presets</h2>
+                    <div class="preset-list" id="preset-list"></div>
+                    <div class="preset-actions">
+                        <input type="text" id="preset-name" placeholder="Preset name">
+                        <button class="btn btn-secondary" id="save-preset-btn">Save</button>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Center Panel - Effects Chain -->
+            <section class="effects-section">
+                <div class="effects-header">
+                    <h2>Effects Chain</h2>
+                    <button class="btn btn-small" id="add-effect-btn">+ Add Effect</button>
+                </div>
+
+                <div class="effects-chain" id="effects-chain">
+                    <!-- Effects will be added here dynamically -->
+                    <div class="empty-chain">
+                        <p>No effects added. Click "+ Add Effect" to start.</p>
+                    </div>
+                </div>
+
+                <!-- Add Effect Modal -->
+                <div class="modal hidden" id="add-effect-modal">
+                    <div class="modal-content">
+                        <h3>Add Effect</h3>
+                        <div class="effect-types" id="effect-types"></div>
+                        <button class="btn btn-secondary" id="close-modal-btn">Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Effect Parameters -->
+            <aside class="params-panel">
+                <h2>Effect Parameters</h2>
+                <div class="params-content" id="params-content">
+                    <p class="no-selection">Select an effect to edit its parameters</p>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>VOILA v1.0</span>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
